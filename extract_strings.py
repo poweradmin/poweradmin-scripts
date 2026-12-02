@@ -35,8 +35,8 @@ OUTPUT_POT = 'locale/i18n-template-php.pot'
 
 BUGS_ADDRESS = 'edmondas@girkantas.lt'
 
-# {% trans %}...{% endtrans %} and the 'string'|trans filter form
-_TRANS_RE = re.compile(r'{%\s*trans\s*%}(.*?){%\s*endtrans\s*%}', re.DOTALL)
+# {% trans %}...{% endtrans %} (also {% trans with {...} %}) and the 'string'|trans filter form
+_TRANS_RE = re.compile(r'{%\s*trans(?:\s+with\s+{.*?})?\s*%}(.*?){%\s*endtrans\s*%}', re.DOTALL)
 _FILTER_RE = re.compile(r"""(?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)")\s*\|\s*trans\b""")
 
 
