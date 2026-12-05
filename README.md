@@ -161,7 +161,7 @@ have no `scripts/` of their own. Logs and the shared integration lock live in `$
 
 | Script | Branch | Steps |
 |---|---|---|
-| `gate-master.sh <wt> <label>` | master | unit, functional, `check:all`, `analyse:all`, `lint:all`, `compat:8.2`, integration (`SKIP_IT=1` skips it) |
+| `gate-master.sh <wt> <label>` | master | unit, functional, `check:all`, `analyse:all`, `lint:all`, `compat:8.2`, `tests:matrix` (PHP 8.2-8.5, `SKIP_MATRIX=1` skips it), integration (`SKIP_IT=1` skips it) |
 | `gate-stable.sh <wt> <label>` | release/4.x | `tests`, `check:all`, `analyse:all`, `compat:8.2`, integration |
 | `gate-3x.sh <wt> [label]` | release/3.x | `tests` (under the lock), `check:all`, `compat:8.2`, psalm, on PHP 8.1 |
 | `gate-it.sh <wt> <label>` | any | integration only, for a tree whose other gates already passed |
