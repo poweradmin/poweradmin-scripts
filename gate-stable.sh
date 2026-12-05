@@ -4,6 +4,8 @@
 # The race tests (group concurrency, 4.5.x) run only when it-scope.sh says so, or with FULL_IT=1.
 # usage: scripts/gate-stable.sh <worktree> <label>
 # Logs and the lock live in $GATE_DIR (default: $TMPDIR/poweradmin-gates).
+# Braced so zsh parses the whole file first: an edit during a run cannot shift what it reads next.
+{
 W=$1; L=$2
 [ -n "$W" ] && [ -n "$L" ] || { echo "usage: $0 <worktree> <label>"; exit 2; }
 G=${GATE_DIR:-${TMPDIR:-/tmp}/poweradmin-gates}; mkdir -p "$G"
@@ -22,3 +24,4 @@ vendor/bin/phpunit --testsuite integration "${IT_ARGS[@]}" >"$G/$L-it.log" 2>&1;
 rmdir "$G/it.lock"
 tail -1 "$G/$L-it.log"
 git checkout -- vendor/ && git clean -ffdq vendor/
+}; exit

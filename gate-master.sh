@@ -5,6 +5,8 @@
 # integration. The race tests (group concurrency) run only when it-scope.sh says so, or with FULL_IT=1.
 # usage: scripts/gate-master.sh <worktree> <label>
 # Logs and the lock live in $GATE_DIR (default: $TMPDIR/poweradmin-gates).
+# Braced so zsh parses the whole file first: an edit during a run cannot shift what it reads next.
+{
 W=$1; L=$2
 [ -n "$W" ] && [ -n "$L" ] || { echo "usage: $0 <worktree> <label>"; exit 2; }
 G=${GATE_DIR:-${TMPDIR:-/tmp}/poweradmin-gates}; mkdir -p "$G"
@@ -34,3 +36,4 @@ if [ -z "$SKIP_IT" ]; then
     tail -1 "$G/$L-it.log"
 fi
 git checkout -- vendor/ && git clean -ffdq vendor/
+}; exit

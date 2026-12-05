@@ -3,6 +3,8 @@
 # the devcontainer databases on 3.x), phpcs, Phan 8.2 and psalm (3.x ships no phpstan config).
 # usage: scripts/gate-3x.sh <worktree> [label]
 # Logs and the lock live in $GATE_DIR (default: $TMPDIR/poweradmin-gates).
+# Braced so zsh parses the whole file first: an edit during a run cannot shift what it reads next.
+{
 W=$1; L=${2:-3x}
 [ -n "$W" ] || { echo "usage: $0 <worktree> [label]"; exit 2; }
 export PATH=/opt/homebrew/opt/php@8.1/bin:$PATH
@@ -18,3 +20,4 @@ composer check:all >"$G/$L-check.log" 2>&1; echo "[$L] check rc=$?"
 composer compat:8.2 >"$G/$L-compat.log" 2>&1; echo "[$L] compat rc=$? phan=$(grep -cE ' Phan[A-Za-z]+ ' "$G/$L-compat.log")"
 vendor/bin/psalm --no-cache >"$G/$L-psalm.log" 2>&1; echo "[$L] psalm rc=$?"
 git checkout -- vendor/ && git clean -ffdq vendor/
+}; exit
